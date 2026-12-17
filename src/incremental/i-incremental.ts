@@ -62,6 +62,8 @@ export default abstract class IncrementalBase implements IIncremental {
     this.grapholscape = grapholscape
     // this.grapholscape.incremental = this
     this.diagramBuilder = new DiagramBuilder(this.diagram, RendererStatesEnum.INCREMENTAL)
+    this.diagramBuilder.language = this.grapholscape.language
+    this.diagramBuilder.entityNameType = this.grapholscape.entityNameType
   }
 
   abstract getHighlights(iris: string[], isInstance: boolean): Promise<IncrementalHighlights>
